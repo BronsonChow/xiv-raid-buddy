@@ -103,9 +103,11 @@
 
 
       } else {
-        // Desktop style: Render the game canvas in a window that can be maximized to fullscreen:
-        canvas.style.width = "960px";
-        canvas.style.height = "600px";
+        // xiv-raid: fill the host iframe instead of Unity's fixed 960x600 window.
+        // The page sizes the iframe (full width, 8:5), so reuse the mobile
+        // fill-the-viewport styles here too. Re-apply after each Unity export.
+        document.querySelector("#unity-container").className = "unity-mobile";
+        canvas.className = "unity-mobile";
       }
 
       document.querySelector("#unity-loading-bar").style.display = "block";
